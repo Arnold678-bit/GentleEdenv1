@@ -1,0 +1,8 @@
+<resources>
+    <string name="profile_title">Profile</string>
+    <string name="username_label">Username:</string>
+    <string name="edit_username">Edit Username</string>
+    <string name="back_to_home">Back to Home</string>
+    <string name="logout">Logout</string>
+    <string name="profile_picture_description">Profile Picture</string>
+</resources>
