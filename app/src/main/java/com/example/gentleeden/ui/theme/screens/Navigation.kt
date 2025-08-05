@@ -1,12 +1,11 @@
 package com.example.gentleeden.ui.theme.screens
 
-import LoginScreen
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.NavHostController
-import com.example.gentleeden.ui.ProfileScreen
+import com.example.gentleeden.ui.screens.LoginScreen
 
 @Composable
 fun AppNavigation() {
@@ -18,7 +17,7 @@ fun AppNavigation() {
 fun NavigationHost(navController: NavHostController) {
     NavHost(navController = navController, startDestination = "login") {
         composable("login") { LoginScreen(navController) }
-        composable("home") { HomePage(navController) }
+        composable("home") { HomePage(navController, isDarkTheme = true) }
         composable("profile") { ProfileScreen(navController) }
         composable("editProfile") { EditProfileScreen(navController) }
     }

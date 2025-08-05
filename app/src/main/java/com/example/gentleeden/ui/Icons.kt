@@ -1,5 +1,3 @@
 package com.example.gentleeden.ui
 
-class Icons {
-
-}
+class Icons

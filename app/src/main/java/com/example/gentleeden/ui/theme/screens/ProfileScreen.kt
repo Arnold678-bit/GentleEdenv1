@@ -1,4 +1,4 @@
-package com.example.gentleeden.ui
+package com.example.gentleeden.ui.theme.screens
 
 import android.content.Context
 import android.net.Uri
