@@ -30,14 +30,10 @@ import androidx.compose.ui.unit.*
 import androidx.core.content.edit
 import androidx.navigation.NavHostController
 import com.example.gentleeden.R
-// Assuming SentenceWithIcon is in this package, adjust if it's elsewhere
-// import com.example.gentleeden.components.SentenceWithIcon // If it's in a sub-package 'components'
-// import com.example.gentleeden.data.SentenceWithIconData // If you have a data class for it
 
-import com.google.accompanist.pager.* // Ensure you have this dependency
+import com.google.accompanist.pager.*
 import kotlinx.coroutines.*
 
-// Define the Trainer data class if it's not defined elsewhere
 data class Trainer(
     val imageRes: Int,
     val name: String,
@@ -47,25 +43,25 @@ data class Trainer(
 private val LightColors = lightColorScheme(
     primary = Color(0xFF6200EE),
     onPrimary = Color.White,
-    secondary = Color(0xFF03DAC6), // Added for completeness, adjust as needed
-    onSecondary = Color.Black,   // Added for completeness, adjust as needed
+    secondary = Color(0xFF03DAC6),
+    onSecondary = Color.Black,
     background = Color(0xFFF5F5F5),
     onBackground = Color(0xFF000000),
-    surface = Color(0xFFFFFFFF), // Added for completeness, adjust as needed
-    onSurface = Color(0xFF000000), // Added for completeness, adjust as needed
-    surfaceVariant = Color(0xFFE0E0E0) // Used in TrainerCard
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF000000),
+    surfaceVariant = Color(0xFFE0E0E0)
 )
 
 private val DarkColors = darkColorScheme(
     primary = Color(0xFFBB86FC),
     onPrimary = Color.Black,
-    secondary = Color(0xFF03DAC6), // Added for completeness, adjust as needed
-    onSecondary = Color.Black,   // Added for completeness, adjust as needed
+    secondary = Color(0xFF03DAC6),
+    onSecondary = Color.Black,
     background = Color(0xFF121212),
     onBackground = Color(0xFFE0E0E0),
-    surface = Color(0xFF121212),   // Added for completeness, adjust as needed
-    onSurface = Color(0xFFE0E0E0), // Added for completeness, adjust as needed
-    surfaceVariant = Color(0xFF373737) // Used in TrainerCard
+    surface = Color(0xFF121212),
+    onSurface = Color(0xFFE0E0E0),
+    surfaceVariant = Color(0xFF373737)
 )
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPagerApi::class)
@@ -93,7 +89,7 @@ fun HomePage(navHostController: NavHostController, isDarkTheme: Boolean = false)
     )
 
     val pagerStateTrainers = rememberPagerState()
-    LaunchedEffect(key1 = pagerStateTrainers.currentPage) { // Relaunch if page changes externally
+    LaunchedEffect(key1 = pagerStateTrainers.currentPage) {
         while (true) {
             delay(3000)
             val next = (pagerStateTrainers.currentPage + 1) % trainers.size
@@ -173,7 +169,7 @@ fun HomePage(navHostController: NavHostController, isDarkTheme: Boolean = false)
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(scrollState)
-                        .padding(paddingValues) // Use paddingValues from Scaffold
+                        .padding(paddingValues)
                         .padding(horizontal = 16.dp)
                 ) {
                     Spacer(modifier = Modifier.height(16.dp))
@@ -198,8 +194,7 @@ fun HomePage(navHostController: NavHostController, isDarkTheme: Boolean = false)
                                 }
                             }
                         )
-                        // Removed return@Column as it's not standard practice here.
-                        // The content below will simply not be composed if !isLoggedIn.
+
                     } else { // Show this content only if logged in
                         WelcomeBanner()
 
@@ -208,10 +203,11 @@ fun HomePage(navHostController: NavHostController, isDarkTheme: Boolean = false)
                             text = "This is your space to slow down, listen inward, and let your breath guide the way. Welcome to a journey of mindful motion and inner peace."
                         )
 
+                        //Trainer Page
                         HorizontalPager(count = trainers.size, state = pagerStateTrainers) { page ->
                             TrainerCard(trainers[page])
                         }
-                        // Add indicator for trainers pager if desired
+
                         HorizontalPagerIndicator(
                             pagerState = pagerStateTrainers,
                             modifier = Modifier
@@ -290,7 +286,7 @@ fun DrawerItem(text: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .clickable(onClick = onClick)
             .padding(vertical = 12.dp),
-        color = MaterialTheme.colorScheme.onSurface // Use appropriate color from theme
+        color = MaterialTheme.colorScheme.onSurface
     )
 }
 
@@ -321,7 +317,7 @@ fun WelcomeBanner() {
         contentScale = ContentScale.Crop,
         modifier = Modifier
             .fillMaxWidth()
-            .height(300.dp) // Adjusted height for potentially better visuals
+            .height(300.dp),
     )
     Spacer(modifier = Modifier.height(16.dp))
 }
@@ -329,14 +325,14 @@ fun WelcomeBanner() {
 @Composable
 fun MotivationalBlock(title: String, text: String) {
     TextTitle(title, MaterialTheme.colorScheme.onBackground)
-    Spacer(modifier = Modifier.height(8.dp)) // Add some space between title and text
+    Spacer(modifier = Modifier.height(8.dp))
     Text(
         text = text,
         fontSize = 18.sp,
         lineHeight = 28.sp,
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.Black.copy(alpha = 0.8f)) // Slightly transparent black for better blending
+            .background(Color.Black.copy(alpha = 0.8f))
             .padding(16.dp),
         color = Color.White
     )
@@ -358,13 +354,13 @@ fun TrainerCard(trainer: Trainer) {
                 .fillMaxWidth()
         ) {
             Image(
-                painter = painterResource(id = trainer.imageRes), // Ensure these drawables exist
+                painter = painterResource(id = trainer.imageRes),
                 contentDescription = trainer.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(250.dp)
-                    .aspectRatio(16f / 9f) // Maintain aspect ratio
+                    .aspectRatio(16f / 9f)
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(trainer.name, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -395,7 +391,7 @@ fun JoinGentleEdenSection() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.9f)) // Use theme background
+            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.9f))
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -437,21 +433,15 @@ fun JoinGentleEdenSection() {
             modifier = Modifier.padding(vertical = 16.dp)
         )
 
-        Button(
-            onClick = { /* TODO: Implement Join action */ },
-            modifier = Modifier.fillMaxWidth(0.8f) // Make button not fully wide
-        ) {
-            Text("Join the GentleEden Family")
-        }
-        Spacer(Modifier.height(24.dp)) // Increased spacing
+        Spacer(Modifier.height(24.dp))
 
         Image(
-            painter = painterResource(id = R.drawable.yoga5), // Ensure this drawable exists
+            painter = painterResource(id = R.drawable.yoga5),
             contentDescription = "Yoga meditation scene",
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(300.dp) // Adjusted height
+                .height(300.dp)
                 .aspectRatio(16f / 9f)
         )
         Spacer(Modifier.height(24.dp))
@@ -465,13 +455,8 @@ fun JoinGentleEdenSection() {
                 .padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Placeholder for SentenceWithIcon - Ensure this composable is defined
-            // For now, I'll add a simple Text, replace with your actual component
-            // SentenceWithIcon() // Your actual component call
-            // SentenceWithIcon()
-            // SentenceWithIcon()
 
-            // Example of what SentenceWithIcon might be if it's simple:
+
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
@@ -488,7 +473,7 @@ fun JoinGentleEdenSection() {
                 Text("Grow at your own pace", color = MaterialTheme.colorScheme.onBackground)
             }
         }
-        Spacer(Modifier.height(16.dp)) // Add some padding at the end
+        Spacer(Modifier.height(16.dp))
 
         Column() {
             VideoPlayer(
@@ -505,10 +490,9 @@ fun TextTitle(text: String, color: Color?) {
         text = text,
         fontSize = 32.sp,
         fontWeight = FontWeight.ExtraBold,
-        color = color ?: MaterialTheme.colorScheme.onBackground, // Use theme color if null
-        // maxLines = 2, // Consider removing if it causes unintended truncation
+        color = color ?: MaterialTheme.colorScheme.onBackground,
         lineHeight = 40.sp,
-        textAlign = TextAlign.Center, // Often good for titles
-        modifier = Modifier.fillMaxWidth() // Ensure title can span width
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth()
     )
 }

@@ -35,7 +35,7 @@ fun GentleEdenTheme(
 ) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
-        typography = androidx.compose.material3.Typography(), // Default typography
+        typography = androidx.compose.material3.Typography(),
         content = content
     )
 }
